@@ -30,6 +30,48 @@ Mi Gentoo en un portátil, compilado para su CPU y con un escritorio hecho a man
 
 **Hardware:** Intel Core i5-1335U (Raptor Lake, 2P+8E) · Intel Iris Xe · 16 GB · NVMe · Wi-Fi Realtek RTL8851BE (`rtw89`)
 
+## El escritorio (Quickshell, hecho a mano)
+
+Todo el escritorio es QML propio en [`config/quickshell/`](config/quickshell). Estilo **cristal líquido**: paneles
+translúcidos sobre el fondo desenfocado, en gris, negro y blanco.
+
+| Pieza | Qué hace |
+|---|---|
+| **Barra superior** | Escritorios a la izquierda, fecha y hora en el centro, bluetooth, batería, Wi-Fi y apagado a la derecha. Se esconde en pantalla completa |
+| **Panel lateral** | Saludo según la hora, "mantener despierto", apps favoritas, música (MPRIS), captura y accesos rápidos |
+| **Panel inferior** | Pestañas: Apps (favoritas + buscador), Dashboard, Control, Tareas, Fondo y Rendimiento |
+| **Dashboard** | Perfil, el tiempo (wttr.in), calendario y uso del sistema con medidores circulares |
+| **Vista de ventanas** | SUPER+TAB: miniaturas en directo que vuelan desde su sitio a una cuadrícula (estilo Exposé), con búsqueda |
+| **Alt+Tab** | Como en GNOME/Windows, por orden de uso reciente |
+| **Pantalla de bloqueo** | Propia, con el protocolo seguro de Wayland y contraseña por PAM; reloj grande, fondo desenfocado y uso del sistema |
+| **Escritorio** | Reloj grande, saludo, tarjeta de música y estrellas con meteoritos animados |
+| **Ajustes** | App propia: fondo, pantalla, sonido, Wi-Fi, Bluetooth, sistema y atajos |
+| **Avisos (OSD)** | Volumen y brillo |
+| **Cristal adaptativo** | Antes de abrir un panel mide lo claro que es el fondo de detrás (`mapa-claridad`) y oscurece solo esas zonas para que se lea siempre |
+
+## Atajos de teclado
+
+| Atajo | Acción |
+|---|---|
+| `SUPER` (solo) / `SUPER+SPACE` | Panel inferior en la pestaña Apps |
+| `SUPER+Enter` | kitty |
+| `SUPER+E` | Thunar |
+| `SUPER+TAB` | Vista de ventanas |
+| `ALT+TAB` | Cambiar de ventana |
+| `SUPER+D` | Dashboard |
+| `SUPER+C` | Panel inferior |
+| `SUPER+R` | Panel lateral |
+| `SUPER+I` | Ajustes |
+| `SUPER+W` / `SUPER+SHIFT+W` | Elegir fondo / fondo al azar |
+| `SUPER+H` / `SUPER+SHIFT+H` | Minimizar / recuperar la última minimizada |
+| `SUPER+O` | Ver escritorio |
+| `SUPER+V` | Ventana flotante |
+| `SUPER+L` | Bloquear |
+| `ALT+F4` | Cerrar ventana |
+| `SUPER+1…0` / `SUPER+SHIFT+1…0` | Ir a escritorio / mover ventana |
+| `Impr` / `SHIFT+Impr` | Captura de una zona / de toda la pantalla (se copia al portapapeles) |
+| `SUPER+M` | Salir de Hyprland |
+
 ## Qué hay en este repo
 
 ```
