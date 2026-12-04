@@ -1,0 +1,22 @@
+/* Estilo de la barra */
+* {
+    font-family: "JetBrains Mono", "Font Awesome 6 Free", "Noto Sans", sans-serif;
+    font-size: 13px;
+}
+window#waybar {
+    background: rgba(20, 20, 28, 0.85);
+    color: #e0e0e0;
+}
+#workspaces button {
+    padding: 0 8px;
+    color: #a0a0a0;
+}
+#workspaces button.active {
+    color: #33ccff;
+    border-bottom: 2px solid #33ccff;
+}
+#clock, #pulseaudio, #backlight, #network, #cpu, #memory, #battery, #tray {
+    padding: 0 8px;
+}
+#battery.warning  { color: #ffb86c; }
+#battery.critical { color: #ff5555; }

@@ -1,0 +1,17 @@
+#!/bin/bash
+# Espera a que empiece y termine un emerge, y entonces apaga el PC.
+# Si en 3 horas no se ha lanzado ningún emerge, no apaga (por si al final no se lanzó).
+LOG=~/.cache/apagar-al-acabar.log
+echo "$(date '+%F %T') vigilando" > "$LOG"
+visto=0
+for i in $(seq 1 1080); do                       # 1080 × 10 s = 3 h esperando a que empiece
+    if pgrep -x emerge >/dev/null || pgrep -f 'python-exec/.*/emerge' >/dev/null; then visto=1; break; fi
+    sleep 10
+done
+[ $visto = 1 ] || { echo "$(date '+%F %T') no se lanzó ningún emerge; no apago" >> "$LOG"; exit 0; }
+echo "$(date '+%F %T') emerge en marcha" >> "$LOG"
+while pgrep -f 'python-exec/.*/emerge' >/dev/null; do sleep 20; done
+echo "$(date '+%F %T') emerge terminado; apagando en 60 s" >> "$LOG"
+notify-send -u critical "Apagado" "La compilación ha terminado. El PC se apaga en 1 minuto." 2>/dev/null
+sleep 60
+systemctl poweroff

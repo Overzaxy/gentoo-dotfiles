@@ -1,0 +1,23 @@
+# Notificaciones a juego con el panel (cristal oscuro, esquinas redondeadas)
+font=JetBrains Mono 11
+background-color=#1a1a1ccc
+text-color=#ececec
+border-color=#ffffff1f
+border-size=1
+border-radius=18
+padding=14
+margin=12
+width=360
+icon-path=/usr/share/icons/Adwaita
+max-icon-size=48
+default-timeout=6000
+anchor=top-right
+outer-margin=46,0,0,0
+
+[urgency=high]
+border-color=#ffffffaa
+default-timeout=0
+
+# Modo "No molestar" (lo activa el panel)
+[mode=do-not-disturb]
+invisible=1

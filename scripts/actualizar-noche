@@ -1,0 +1,49 @@
+#!/bin/bash
+# Actualización desatendida de Gentoo (28-11). Se lanza con sudo dentro de tmux:
+#   sudo tmux new -d -s actu ~/.local/bin/actualizar-noche
+# Pasos: espera al sync → @world → @preserved-rebuild → recompila Quickshell si cambió Qt → apaga.
+# NO toca /etc (dispatch-conf queda para revisarlo juntos) ni hace depclean.
+U=${SUDO_USER:?lanzar con sudo}
+RES=/home/$U/.cache/actualizar-noche.log      # resumen corto (lo lee Claude por la mañana)
+LOG=/var/log/emerge-actual.log                 # salida completa de emerge
+log(){ echo "$(date '+%F %T') $*" | tee -a "$RES"; chown $U: "$RES"; }
+
+: > "$RES"; log "inicio"
+
+# 1. Esperar a que acabe el emerge --sync que ya está en marcha
+while pgrep -f 'emerge --sync' >/dev/null; do sleep 15; done
+log "sync terminado: $(cat /var/db/repos/gentoo/metadata/timestamp.chk)"
+
+qt_antes=$(qlist -Iv dev-qt/qtbase | head -1)
+hypr_antes=$(qlist -Iv gui-wm/hyprland | head -1)
+kern_antes=$(qlist -Iv sys-kernel/gentoo-kernel-bin | tr '\n' ' ')
+
+# 2. Lista y actualización
+emerge -puDN @world > /home/$U/.cache/actualizar-noche-lista.txt 2>&1
+chown $U: /home/$U/.cache/actualizar-noche-lista.txt
+log "paquetes a actualizar: $(grep -c '^\[ebuild' /home/$U/.cache/actualizar-noche-lista.txt)"
+emerge --update --deep --newuse @world > "$LOG" 2>&1
+log "@world rc=$?"
+
+# 3. Bibliotecas antiguas que aún se usan
+emerge @preserved-rebuild >> "$LOG" 2>&1
+log "@preserved-rebuild rc=$?"
+
+qt_despues=$(qlist -Iv dev-qt/qtbase | head -1)
+log "Qt: $qt_antes -> $qt_despues"
+log "Hyprland: $hypr_antes -> $(qlist -Iv gui-wm/hyprland | head -1)"
+log "Kernel: $kern_antes-> $(qlist -Iv sys-kernel/gentoo-kernel-bin | tr '\n' ' ')"
+
+# 4. Quickshell (fuera de Portage) si cambió Qt
+if [ "$qt_antes" != "$qt_despues" ]; then
+    log "Qt cambió: recompilando Quickshell"
+    runuser -u $U -- bash -lc 'cd ~/src/quickshell && cmake --build build && cmake --install build --strip' \
+        > /home/$U/.cache/actualizar-noche-quickshell.log 2>&1
+    log "Quickshell rc=$?"
+fi
+
+# 5. Avisos de configuración pendientes (no se tocan)
+log "archivos de /etc por revisar: $(find /etc -name '._cfg*' 2>/dev/null | wc -l)"
+log "fin; apagando en 60 s"
+sleep 60
+systemctl poweroff

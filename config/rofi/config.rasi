@@ -1,0 +1,52 @@
+/* Menú de programas (SUPER+R): cristal oscuro con cuadrícula de iconos */
+configuration {
+    modi: "drun,run";
+    show-icons: true;
+    icon-theme: "Adwaita";
+    drun-display-format: "{name}";
+    display-drun: "";
+    display-run: "";
+    hover-select: true;
+    me-select-entry: "";
+    me-accept-entry: "MousePrimary";
+}
+* {
+    fondo:  rgba(20, 20, 22, 0.78);
+    borde:  rgba(255, 255, 255, 0.12);
+    texto:  #ececec;
+    tenue:  rgba(236, 236, 236, 0.55);
+    selec:  rgba(255, 255, 255, 0.14);
+    font: "JetBrains Mono 11";
+    background-color: transparent;
+    text-color: @texto;
+}
+window {
+    width: 620px;
+    background-color: @fondo;
+    border: 1px; border-color: @borde; border-radius: 26px;
+    padding: 22px;
+}
+mainbox { spacing: 18px; children: [ inputbar, listview ]; }
+inputbar {
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px; border-color: @borde; border-radius: 18px;
+    padding: 11px 18px; spacing: 12px;
+    children: [ prompt, entry ];
+}
+prompt { text-color: @tenue; font: "Font Awesome 6 Free Solid 12"; }
+entry  { placeholder: "Buscar apps…"; placeholder-color: @tenue; cursor: text; }
+listview {
+    columns: 5; lines: 3;
+    fixed-height: true; fixed-columns: true;
+    spacing: 8px; scrollbar: false; cycle: false;
+}
+element {
+    orientation: vertical;
+    padding: 14px 6px 10px 6px; spacing: 10px;
+    border-radius: 18px;
+    cursor: pointer;
+}
+element normal.normal, element alternate.normal { background-color: transparent; }
+element selected.normal { background-color: @selec; }
+element-icon { size: 44px; horizontal-align: 0.5; cursor: inherit; }
+element-text { horizontal-align: 0.5; font: "JetBrains Mono 10"; cursor: inherit; }

@@ -1,0 +1,53 @@
+/* Tema del selector de fondos: cristal oscuro, miniaturas grandes en fila */
+* {
+    fondo:    rgba(20, 20, 22, 0.80);
+    borde:    rgba(255, 255, 255, 0.12);
+    texto:    #e6e6e6;
+    tenue:    rgba(230, 230, 230, 0.55);
+    selec:    rgba(255, 255, 255, 0.14);
+    font: "JetBrains Mono 11";
+    background-color: transparent;
+    text-color: @texto;
+}
+
+window {
+    width: 80%;
+    background-color: @fondo;
+    border: 1px;
+    border-color: @borde;
+    border-radius: 22px;
+    padding: 24px;
+}
+
+mainbox { spacing: 18px; children: [ inputbar, listview ]; }
+
+inputbar {
+    background-color: rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+    padding: 10px 16px;
+    children: [ prompt, entry ];
+    spacing: 12px;
+}
+prompt { text-color: @tenue; }
+entry  { placeholder: "Buscar fondo…"; placeholder-color: @tenue; }
+
+listview {
+    layout: horizontal;
+    columns: 1;
+    lines: 1;
+    fixed-height: true;
+    spacing: 16px;
+    scrollbar: false;
+}
+
+element {
+    orientation: vertical;
+    padding: 10px;
+    spacing: 8px;
+    border-radius: 16px;
+    width: 260px;
+}
+element selected.normal { background-color: @selec; }
+element-icon { size: 230px; border-radius: 12px; }
+element-text { horizontal-align: 0.5; text-color: @tenue; }
+element selected.normal element-text { text-color: @texto; }

@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Convierte un vídeo (mp4, webm, mkv…) en GIF animado para usarlo de fondo con awww.
+#   video-a-fondo VIDEO [FPS] [ANCHO]     (por defecto 24 fps y 1920 px)
+# El GIF se guarda en ~/Imágenes/Fondos con el mismo nombre.
+set -e
+[ -f "${1:-}" ] || { echo "Uso: video-a-fondo VIDEO [FPS] [ANCHO]"; exit 1; }
+fps="${2:-24}"; ancho="${3:-1920}"
+sal="$HOME/Imágenes/Fondos/$(basename "${1%.*}").gif"
+ffmpeg -hide_banner -loglevel error -y -i "$1" \
+  -vf "fps=$fps,scale=$ancho:-2:flags=lanczos,split[a][b];[a]palettegen=max_colors=256:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle" \
+  -loop 0 "$sal"
+echo "Listo: $sal ($(du -h "$sal" | cut -f1))"
+notify-send "Fondo animado listo" "$(basename "$sal") — ponlo con SUPER+W o en el panel (SUPER+C → Fondo)" 2>/dev/null || true

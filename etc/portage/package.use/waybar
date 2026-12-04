@@ -1,0 +1,2 @@
+gui-apps/waybar network tray backlight
+dev-libs/libdbusmenu -gtk gtk3

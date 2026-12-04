@@ -1,0 +1,16 @@
+#!/bin/bash
+# SUPER+O: "ver escritorio". Esconde todas las ventanas del escritorio actual en un
+# escritorio especial propio (special:oculto-N); si ya estaba vacío, las devuelve.
+ws=$(hyprctl activeworkspace -j | python3 -c 'import json,sys;print(json.load(sys.stdin)["id"])')
+esp="special:oculto-$ws"
+mover() {  # $1 = nombre del escritorio origen, $2 = destino
+    hyprctl clients -j | python3 -c '
+import json,sys
+for c in json.load(sys.stdin):
+    if c["workspace"]["name"] == sys.argv[1]: print(c["address"])' "$1" |
+    while read -r a; do
+        hyprctl dispatch "hl.dsp.window.move({ workspace = '$2', follow = false, window = 'address:$a' })" >/dev/null
+    done
+}
+hay=$(hyprctl clients -j | python3 -c 'import json,sys;print(sum(1 for c in json.load(sys.stdin) if c["workspace"]["name"]==sys.argv[1]))' "$ws")
+if [ "$hay" -gt 0 ]; then mover "$ws" "$esp"; else mover "$esp" "$ws"; fi

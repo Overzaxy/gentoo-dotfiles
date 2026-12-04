@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+# Selector de fondos de pantalla con transiciones fluidas (awww + rofi).
+#   fondos            -> abre el selector con miniaturas
+#   fondos --restaurar -> vuelve a poner el último fondo (al iniciar sesión)
+#   fondos --azar      -> pone un fondo al azar
+#   fondos --poner F   -> pone la imagen F (lo usa la app de Ajustes)
+DIR="$HOME/Imágenes/Fondos"
+ESTADO="$HOME/.cache/fondo-actual"
+TEMA="$HOME/.config/rofi/fondos.rasi"
+
+# Arranca el demonio de awww si no está corriendo
+if ! awww query >/dev/null 2>&1; then
+    awww-daemon >/dev/null 2>&1 &
+    for _ in $(seq 50); do awww query >/dev/null 2>&1 && break; sleep 0.1; done
+fi
+
+poner() {
+    local img="$1" efecto="${2:-}"
+    if [ -z "$efecto" ]; then
+        local efectos=(grow outer wipe wave any)
+        efecto=${efectos[RANDOM % ${#efectos[@]}]}
+    fi
+    # Posición del ratón para que el círculo salga de ahí
+    local pos
+    # (hyprctl da y desde arriba; awww la cuenta desde abajo -> --invert-y; enteros = píxeles)
+    pos=$(hyprctl cursorpos 2>/dev/null | tr -d ' ' | sed 's/\.[0-9]*//g')
+    awww img "$img" \
+        --transition-type "$efecto" \
+        --transition-duration 1.2 \
+        --transition-fps 60 \
+        --transition-bezier .43,1.19,1,.4 \
+        ${pos:+--transition-pos "$pos" --invert-y} \
+        --transition-angle 30 --transition-wave 40,40
+    echo "$img" > "$ESTADO"
+}
+
+listar() {
+    find "$DIR" -maxdepth 1 -type f \
+        \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' -o -iname '*.gif' \) \
+        | sort
+}
+
+case "${1:-}" in
+    --restaurar)
+        img=$(cat "$ESTADO" 2>/dev/null)
+        [ -f "$img" ] || img=$(listar | head -n1)
+        [ -n "$img" ] && poner "$img" fade
+        ;;
+    --poner)
+        [ -f "${2:-}" ] && poner "$2"
+        ;;
+    --azar)
+        img=$(listar | shuf -n1)
+        [ -n "$img" ] && poner "$img"
+        ;;
+    *)
+        if [ -z "$(listar)" ]; then
+            notify-send "Fondos" "No hay imágenes en $DIR"
+            exit 0
+        fi
+        elegido=$(listar | while read -r f; do
+            printf '%s\0icon\x1f%s\n' "$(basename "$f")" "$f"
+        done | rofi -dmenu -i -show-icons -p "Fondo" -theme "$TEMA")
+        [ -n "$elegido" ] && poner "$DIR/$elegido"
+        ;;
+esac

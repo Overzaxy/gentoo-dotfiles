@@ -1,0 +1,63 @@
+/* Thunar al estilo de la app de Ajustes: casi negro, letra blanca,
+   selección en pastilla blanca con texto negro, esquinas redondeadas, JetBrains Mono */
+window.thunar,
+window.thunar .view,
+window.thunar treeview.view,
+window.thunar iconview.view,
+window.thunar scrolledwindow,
+window.thunar viewport,
+window.thunar statusbar,
+window.thunar toolbar,
+window.thunar headerbar,
+window.thunar menubar,
+window.thunar notebook,
+window.thunar notebook > header {
+    background-color: #08080a;
+    background-image: none;
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.10);
+}
+window.thunar * {
+    font-family: "JetBrains Mono", monospace;
+    color: #ffffff;
+}
+/* barra lateral un poco más clara, como la de Ajustes */
+window.thunar .sidebar,
+window.thunar placessidebar,
+window.thunar placessidebar list,
+window.thunar placessidebar row {
+    background-color: #0f0f12;
+    color: #ffffff;
+}
+window.thunar placessidebar row {
+    border-radius: 12px;
+    margin: 1px 6px;
+    padding: 4px 6px;
+}
+window.thunar placessidebar row:hover,
+window.thunar .view:hover,
+window.thunar iconview.view:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+window.thunar placessidebar row:selected,
+window.thunar placessidebar row:selected *,
+window.thunar .view:selected,
+window.thunar treeview.view:selected,
+window.thunar iconview.view:selected {
+    background-color: #e9e9e9;
+    color: #1b1b1d;
+    border-radius: 10px;
+}
+window.thunar placessidebar .sidebar-heading,
+window.thunar placessidebar label.sidebar-heading {
+    color: rgba(255, 255, 255, 0.55);
+    font-weight: bold;
+}
+window.thunar entry {
+    background-color: #141418;
+    color: #ffffff;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+window.thunar menubar > menuitem:hover { background-color: rgba(255, 255, 255, 0.10); border-radius: 8px; }
+window.thunar paned > separator { background-color: rgba(255, 255, 255, 0.08); }

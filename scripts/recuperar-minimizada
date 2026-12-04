@@ -1,0 +1,11 @@
+#!/bin/bash
+# SUPER+SHIFT+H: devuelve al escritorio actual la última ventana minimizada (SUPER+H)
+ws=$(hyprctl activeworkspace -j | python3 -c 'import json,sys;print(json.load(sys.stdin)["id"])')
+a=$(hyprctl clients -j | python3 -c '
+import json,sys
+m=[c for c in json.load(sys.stdin) if c["workspace"]["name"]=="special:minimizadas"]
+m.sort(key=lambda c: c["focusHistoryID"])   # la más reciente primero
+print(m[0]["address"] if m else "")')
+[ -n "$a" ] || exit 0
+hyprctl dispatch "hl.dsp.window.move({ workspace = '$ws', window = 'address:$a' })" >/dev/null
+hyprctl dispatch "hl.dsp.focus({ window = 'address:$a' })" >/dev/null

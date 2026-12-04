@@ -1,0 +1,6 @@
+#!/bin/bash
+# Envoltorio: durante cmatrix el "negro" (color0) pasa a ser el fondo de kitty,
+# que kitty dibuja translúcido (transparent_background_colors en kitty.conf).
+printf '\e]4;0;#141417\a'
+trap 'printf "\e]104;0\a"' EXIT INT TERM
+/usr/bin/cmatrix "$@"
