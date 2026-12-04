@@ -9,6 +9,24 @@ Mi Gentoo en un portátil, compilado para su CPU y con un escritorio hecho a man
 <p align="center"><img src="capturas/kitty-glxinfo.png" width="600" alt="kitty translúcida con glxinfo"></p>
 <p align="center"><sub>kitty translúcida sobre el fondo desenfocado · Intel Iris Xe con Mesa (aceleración por GPU funcionando)</sub></p>
 
+## Capturas
+
+![Escritorio](capturas/escritorio.png)
+<p align="center"><sub>Escritorio: reloj grande, fecha y saludo sobre el fondo</sub></p>
+
+| | |
+|---|---|
+| ![Panel lateral](capturas/panel-lateral.png) | ![Dashboard](capturas/dashboard.png) |
+| <sub>Panel lateral (`SUPER+R`)</sub> | <sub>Dashboard (`SUPER+D`)</sub> |
+| ![Apps](capturas/inferior-apps.png) | ![Dashboard del panel inferior](capturas/inferior-dashboard.png) |
+| <sub>Panel inferior · Apps</sub> | <sub>Panel inferior · Dashboard</sub> |
+| ![Control](capturas/inferior-control.png) | ![Tareas](capturas/inferior-tareas.png) |
+| <sub>Panel inferior · Control</sub> | <sub>Panel inferior · Tareas</sub> |
+| ![Fondo](capturas/inferior-fondo.png) | ![Rendimiento](capturas/inferior-rendimiento.png) |
+| <sub>Panel inferior · Fondo</sub> | <sub>Panel inferior · Rendimiento</sub> |
+| ![Ajustes](capturas/ajustes.png) | ![Menú de apagado](capturas/menu-apagar.png) |
+| <sub>Ajustes (`SUPER+I`)</sub> | <sub>Menú de apagado</sub> |
+
 ## Sistema
 
 | | |
