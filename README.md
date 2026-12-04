@@ -25,7 +25,16 @@ Mi Gentoo en un portátil, compilado para su CPU y con un escritorio hecho a man
 | ![Fondo](capturas/inferior-fondo.png) | ![Rendimiento](capturas/inferior-rendimiento.png) |
 | <sub>Panel inferior · Fondo</sub> | <sub>Panel inferior · Rendimiento</sub> |
 | ![Ajustes](capturas/ajustes.png) | ![Menú de apagado](capturas/menu-apagar.png) |
-| <sub>Ajustes (`SUPER+I`)</sub> | <sub>Menú de apagado</sub> |
+| <sub>Ajustes · Fondo de pantalla</sub> | <sub>Menú de apagado</sub> |
+
+### Ajustes (`SUPER+I`)
+
+| | |
+|---|---|
+| ![Ajustes · Pantalla](capturas/ajustes-pantalla.png) | ![Ajustes · Sonido](capturas/ajustes-sonido.png) |
+| <sub>Pantalla: brillo, mantener despierto, modo juego y no molestar</sub> | <sub>Sonido: volumen, micrófono y salidas</sub> |
+| ![Ajustes · Atajos](capturas/ajustes-atajos.png) | ![Ajustes · Sistema](capturas/ajustes-sistema.png) |
+| <sub>Atajos de teclado</sub> | <sub>Información del sistema</sub> |
 
 ## Sistema
 
