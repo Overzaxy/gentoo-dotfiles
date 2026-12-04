@@ -3,7 +3,11 @@
 Mi Gentoo en un portátil, compilado para su CPU y con un escritorio hecho a mano en Quickshell
 (barra, panel lateral, panel inferior, Alt+Tab, vista de ventanas, pantalla de bloqueo y ajustes).
 
-> 📸 _Capturas: próximamente en `capturas/`._
+![Barra de Quickshell](capturas/barra.png)
+<p align="center"><sub>Barra superior hecha en Quickshell: escritorios, fecha y hora, bluetooth, batería, Wi-Fi y menú de apagado</sub></p>
+
+<p align="center"><img src="capturas/kitty-glxinfo.png" width="600" alt="kitty translúcida con glxinfo"></p>
+<p align="center"><sub>kitty translúcida sobre el fondo desenfocado · Intel Iris Xe con Mesa (aceleración por GPU funcionando)</sub></p>
 
 ## Sistema
 
